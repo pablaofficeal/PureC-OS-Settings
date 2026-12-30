@@ -1,6 +1,6 @@
 #include "sysapi.h"
 #include <string.h>
-#include "libc/include/purec.h"
+#include "purec.h"
 
 static void copy_text(char *dst, size_t cap, const char *src, size_t src_cap)
 {

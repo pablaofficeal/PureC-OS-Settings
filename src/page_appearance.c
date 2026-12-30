@@ -7,7 +7,7 @@
 #include <unistd.h>
 
 #include "ui.h"
-#include "libc/include/purec.h"
+#include "purec.h"
 
 #define CONFIG "appear.ini"
 #define MAX_THEMES 16
