@@ -13,7 +13,7 @@ LIBPG := $(BIN_DIR)/libgui/libpg.so
 LIBVB := $(BIN_DIR)/video-backend/libvb.so
 LIBPUREC := $(LIB_DIR)/libpurec.so
 CRT0 := $(DYN_CRT0)
-LINKER_SCRIPT := $(ROOT_DIR)/linker-userspace-pie-interp.ld
+LINKER_SCRIPT := $(PUREC_ROOT)/linker-userspace-pie-interp.ld
 
 CFLAGS := $(CPPFLAGS) -I$(LIBC_DIR)/include/hosted -I$(LIBGUI_DIR)/include -I$(VB_DIR)/include \
 	$(DYN_CFLAGS) -O2 -Wall -Wextra $(DEPFLAGS)
@@ -45,12 +45,12 @@ SIGN_KEY ?= $(HOME)/.config/purec-pkg/signing.pem
 
 package: all
 	rm -f $(OUT)/$(NAME)-*.pkg.tar.gz*
-	python3 $(ROOT_DIR)/mk/pkg/mkpkg.py --name $(NAME) --version $(VERSION)-$(PKGREL) \
+	python3 $(PUREC_ROOT)/mk/pkg/mkpkg.py --name $(NAME) --version $(VERSION)-$(PKGREL) \
 		--desc "System settings" -o $(OUT) \
 		--depend "libgui" --depend "video-backend>=1.1.0" --depend "libc" \
 		--file usr/bin/$(NAME)=$(TARGET) \
 		--file usr/share/applications/$(NAME).desktop=$(CURDIR)/$(NAME).desktop
-	if [ -f "$(SIGN_KEY)" ]; then python3 $(ROOT_DIR)/mk/pkg/pkgsign.py sign $(SIGN_KEY) $(PKG_FILE) $(PKG_FILE).sig; fi
+	if [ -f "$(SIGN_KEY)" ]; then python3 $(PUREC_ROOT)/mk/pkg/pkgsign.py sign $(SIGN_KEY) $(PKG_FILE) $(PKG_FILE).sig; fi
 	@ls -l $(OUT)/$(NAME)-*
 
 clean:
